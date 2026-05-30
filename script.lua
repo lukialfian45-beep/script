@@ -1,6 +1,6 @@
 --========================================
 -- GAZE ADMIN + AUTO CHASE + LOW GRAPHIC
--- GABUNGAN LENGKAP & RAPIH
+-- GABUNGAN LENGKAP & RAPIH (SUDAH DIPERBAIKI)
 --========================================
 
 --========================================
@@ -134,7 +134,7 @@ AdminTab:CreateButton("👻 SEMBUNYIKAN DIRI", function()
 end)
 
 --========================================
--- LOW GRAPHIC SYSTEM
+-- LOW GRAPHIC SYSTEM (SUDAH DIPERBAIKI LENGKAP)
 --========================================
 local SavedObjects = {}
 
@@ -151,13 +151,23 @@ local function EnableLowGraphics()
         end
     end
     if Terrain then
-        SavedObjects["Terrain"] = {WaterWaveSize=Terrain.WaterWaveSize,WaterWaveSpeed=Terrain.WaterWaveSpeed,WaterReflectance=Terrain.WaterReflectance,WaterTransparency=Terrain.WaterTransparency}
-        Terrain.WaterWaveSize = 0 Terrain.WaterWaveSpeed = 0 Terrain.WaterReflectance = 0 Terrain.WaterTransparency = 1
+        SavedObjects["Terrain"] = {
+            WaterWaveSize=Terrain.WaterWaveSize,
+            WaterWaveSpeed=Terrain.WaterWaveSpeed,
+            WaterReflectance=Terrain.WaterReflectance,
+            WaterTransparency=Terrain.WaterTransparency
+        }
+        Terrain.WaterWaveSize = 0
+        Terrain.WaterWaveSpeed = 0
+        Terrain.WaterReflectance = 0
+        Terrain.WaterTransparency = 1
     end
     for _,obj in pairs(workspace:GetDescendants()) do
         if obj:IsA("BasePart") then
             SavedObjects[obj] = {Material=obj.Material,Reflectance=obj.Reflectance,CastShadow=obj.CastShadow}
-            obj.Material = Enum.Material.Plastic obj.Reflectance = 0 obj.CastShadow = false
+            obj.Material = Enum.Material.Plastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
         end
         if obj:IsA("Texture") or obj:IsA("Decal") then obj:Destroy() end
         if obj:IsA("SpecialMesh") then SavedObjects[obj]={TextureId=obj.TextureId} obj.TextureId="" end
@@ -180,7 +190,10 @@ local function DisableLowGraphics()
     for obj,data in pairs(SavedObjects) do
         pcall(function()
             if obj == "Terrain" and Terrain then
-                Terrain.WaterWaveSize=data.WaterWaveSize Terrain.WaterWaveSpeed=data.WaterWaveSpeed Terrain.WaterReflectance=data.WaterReflectance Terrain.WaterTransparency=data.WaterTransparency
+                Terrain.WaterWaveSize=data.WaterWaveSize
+                Terrain.WaterWaveSpeed=data.WaterWaveSpeed
+                Terrain.WaterReflectance=data.WaterReflectance
+                Terrain.WaterTransparency=data.WaterTransparency
             end
             if typeof(obj)=="Instance" then
                 if obj:IsA("BasePart") then obj.Material=data.Material obj.Reflectance=data.Reflectance obj.CastShadow=data.CastShadow end
